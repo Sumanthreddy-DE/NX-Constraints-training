@@ -23,8 +23,9 @@ pattern between a component pair, predict the joint.
 
 Each component pair becomes one row. The features are the counts of each constraint type
 between the two parts, roughly forty columns covering touch, align, parallel, perpendicular,
-distance and related constraint kinds, plus two part classifiers and a total constraint count.
-The target is the joint type.
+distance and related constraint kinds, two part-classifier columns and a total constraint count.
+The classifier columns are currently zeroed in preprocessing (their text values become 0), so
+the model uses only the constraint-count features. The target is the joint type.
 
 The classifier is a small fully connected network in TensorFlow:
 

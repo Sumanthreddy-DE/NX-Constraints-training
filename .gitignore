@@ -1,0 +1,4 @@
+# Session handoff files: kept on disk, not published
+/STATE.md
+/SESSION-END.md
+/BACKLOG.md
