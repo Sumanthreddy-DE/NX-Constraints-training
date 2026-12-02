@@ -130,3 +130,18 @@ The dataset is small and imbalanced, and it comes from a limited set of assembli
 should be treated as a first pass that a human confirms rather than an automatic converter. Rare
 joint types have too few examples to learn from. Growing the dataset, particularly for the
 underrepresented joints, is the change that would help most.
+
+## Mapping predictions to Simscape Multibody
+
+The predicted joint types are NX Motion names. Carrying a model into Simscape Multibody needs one block per joint:
+
+| NX Motion joint | Simscape Multibody block | Free motion |
+|---|---|---|
+| Fixed | Weld Joint | none |
+| Revolute | Revolute Joint | Rz |
+| Slider | Prismatic Joint | Pz |
+| Cylinder | Cylindrical Joint | Pz, Rz |
+| Planar | Planar Joint | Px, Py, Rz |
+| Parallel, Inplane, Perpendicular, Inline | no single joint block | build from primitives or remodel |
+
+Block names and primitives come from the MathWorks block reference; the table has not been tested on an imported model. A separate extraction run on one public bench-vice demo model shows why the features are constraint counts per pair rather than a single constraint type: pairs mated by Concentric became Cylinder joints three times and Revolute joints three times. That run left 14 of 25 joints unclassified, so none of its output is used as training labels here.
